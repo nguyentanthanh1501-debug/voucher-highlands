@@ -83,7 +83,7 @@ h2::after{content:"";display:block;width:56px;height:5px;border-radius:99px;marg
 .ticket-foot{display:flex;align-items:center;gap:12px;padding:14px 18px 18px;margin-top:auto}
 .expiry{font-size:13px;color:var(--muted);font-weight:600}
 .expiry b{color:var(--ink);display:block;font-size:14px}
-.get{margin-left:auto;background:linear-gradient(135deg,#c1272d,#e4572e);color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:800;white-space:nowrap;box-shadow:0 8px 18px rgba(193,39,45,.35)}
+.get{margin-left:auto;background:linear-gradient(135deg,#c1272d,#e4572e);color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:800;white-space:nowrap;box-shadow:0 8px 18px rgba(193,39,45,.35);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 .get:hover{filter:brightness(1.08)}
 .hidden{display:none!important}
 .calc{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:var(--shadow);display:grid;grid-template-columns:1.1fr .9fr;gap:28px}
@@ -104,6 +104,7 @@ input[type=range]{width:100%;accent-color:var(--red);min-height:44px}
 .result p{margin:0;color:var(--muted);font-size:14px}
 .result .save{margin-top:14px;background:var(--card);border-radius:12px;padding:12px 14px;font-weight:700;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .result .save span:last-child{color:var(--green)}
+.result .btn{margin-top:16px;justify-content:center}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 @media(max-width:860px){.steps{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:480px){.steps{grid-template-columns:1fr}}
@@ -173,7 +174,7 @@ footer .wrap{display:grid;gap:8px}
   <div class="wrap">
     <span class="pill"><i></i> Đang mở · 1–30/12/2026 · Dùng tại quầy</span>
     <h1>Săn voucher Highlands tháng 12/2026: <em>8 ưu đãi</em> cộng đồng tổng hợp</h1>
-    <p class="lead">Cộng đồng tổng hợp giúp bạn chọn nhanh mã hợp hóa đơn: mua 1 tặng 1, mua 2 tặng 1, giảm 30K–65K và giảm 20% cho đơn từ 500K. Nhận mã qua Zalo, đưa cho nhân viên khi gọi món tại cửa hàng.</p>
+    <p class="lead">Cộng đồng tổng hợp giúp bạn chọn nhanh mã hợp hóa đơn: mua 1 tặng 1, mua 2 tặng 1, giảm 30K–65K và giảm 20% cho đơn từ 500K. Bấm “Lấy voucher” để nhận mã qua Zalo, rồi đưa cho nhân viên khi gọi món tại cửa hàng.</p>
     <div class="hero-cta">
       <a class="btn btn-white" href="#ma">Lấy voucher ngay ↓</a>
       <a class="btn btn-ghost" href="#chon-ma">Tính mã lợi nhất</a>
@@ -197,7 +198,7 @@ footer .wrap{display:grid;gap:8px}
 
   <section id="ma">
     <h2>Ưu đãi Highlands cộng đồng đang tổng hợp</h2>
-    <p class="sub">Mỗi hóa đơn chỉ dùng được 1 mã. Bấm <b>Lấy voucher</b> ở mã bạn cần để xem điều kiện và cách nhận mã trên Zalo trước khi ra quán.</p>
+    <p class="sub">Mỗi hóa đơn chỉ dùng được 1 mã. Bấm <b>Lấy voucher</b> ở mã bạn cần — trang sẽ chuyển sang Zalo để bạn chốt deal và lưu mã vào ví trước khi ra quán.</p>
     <div class="filters" role="group" aria-label="Lọc voucher">
       <button type="button" data-filter="all" aria-pressed="true">Tất cả (8)</button>
       <button type="button" data-filter="tang" aria-pressed="false">Mua tặng</button>
@@ -234,6 +235,7 @@ footer .wrap{display:grid;gap:8px}
         <p id="r-desc">Áp dụng cho hóa đơn từ 199.000đ.</p>
         <div class="save"><span>Bạn tiết kiệm</span><span id="r-save">50.000đ</span></div>
         <div class="save"><span>Còn phải trả</span><span id="r-pay" style="color:var(--ink)">149.000đ</span></div>
+        <a class="btn btn-red" href="https://go.isclix.com/deep_link/v6/6892811535066682936/6709203674879803188?sub4=oneatweb&url_enc=aHR0cHM6Ly96YWxvLm1lL3MvMzI3NDExNjI5MTI3MzEyMDY3L2dhbWVzL2FmZmlsaWF0ZQ%3D%3D" target="_blank" rel="noopener sponsored">Lấy mã ngay trên Zalo ↗</a>
       </div>
     </div>
   </section>
@@ -243,7 +245,7 @@ footer .wrap{display:grid;gap:8px}
     <p class="sub">Mã được phát trong ví Zalo của chiến dịch Highlands Redeem / Mini App Highlands Rewards — không nhập mã chữ tại quầy.</p>
     <div class="steps">
       <article class="step"><i>1</i><h3>Chọn voucher</h3><p>Chọn mã khớp hóa đơn dự kiến ở danh sách phía trên, tránh lấy nhầm mức giảm.</p></article>
-      <article class="step"><i>2</i><h3>Mở Zalo, chốt deal</h3><p>Vào cổng voucher Highlands trên Zalo, bấm “Lấy Deal, Tới Liền”, chọn mã rồi bấm “Chốt Deal”.</p></article>
+      <article class="step"><i>2</i><h3>Bấm Lấy voucher, chốt deal</h3><p>Bấm nút <a href="https://go.isclix.com/deep_link/v6/6892811535066682936/6709203674879803188?sub4=oneatweb&url_enc=aHR0cHM6Ly96YWxvLm1lL3MvMzI3NDExNjI5MTI3MzEyMDY3L2dhbWVzL2FmZmlsaWF0ZQ%3D%3D" target="_blank" rel="noopener sponsored"><b>Lấy voucher</b></a> ở mã bạn chọn, trang chuyển sang Zalo — bấm “Lấy Deal, Tới Liền”, chọn mã rồi bấm “Chốt Deal”.</p></article>
       <article class="step"><i>3</i><h3>Lưu mã trong ví</h3><p>Mã nằm ở mục Quà Tặng trong Mini App Highlands Rewards. Chụp màn hình để dự phòng.</p></article>
       <article class="step"><i>4</i><h3>Đưa mã tại quầy</h3><p>Khi order, xuất trình hình ảnh voucher cho nhân viên quét trước khi thanh toán.</p></article>
     </div>
@@ -290,33 +292,11 @@ footer .wrap{display:grid;gap:8px}
 <footer>
   <div class="wrap">
     <div><b style="color:var(--ink)">Hội Săn Voucher Đồ Uống</b> · Cập nhật 13/12/2026 · Mã tháng 12 dùng 1–30/12/2026</div>
-    <div>Trang tổng hợp ưu đãi độc lập, không phải trang chính thức của Highlands Coffee. Điều kiện cuối cùng theo voucher trong ví Zalo và thông báo tại cửa hàng.</div>
+    <div>Trang tổng hợp ưu đãi độc lập, không phải trang chính thức của Highlands Coffee. Điều kiện cuối cùng theo voucher trong ví Zalo và thông báo tại cửa hàng. Nút “Lấy voucher” là liên kết tiếp thị liên kết: bạn không phải trả thêm chi phí nào.</div>
     <div>Nguồn đối chiếu: <a href="https://voucherhighlands.online/ma-giam-gia-highland-thang-12-2026/" target="_blank" rel="noopener">voucherhighlands.online</a> · <a href="http://highlandpromo.com/category/uu-dai-voucher/" target="_blank" rel="noopener">highlandpromo.com</a></div>
   </div>
 </footer>
 
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">
-  <div class="sheet-wrap">
-    <div class="sheet">
-      <button class="close" id="m-close" aria-label="Đóng">✕</button>
-      <h3 id="m-title"></h3>
-      <p class="cond" id="m-cond"></p>
-      <p><b>Cách nhận mã này:</b></p>
-      <ol>
-        <li>Mở <b>Zalo</b>, vào cổng voucher Highlands / Mini App <b>Highlands Rewards</b>.</li>
-        <li>Bấm <b>“Lấy Deal, Tới Liền”</b>, chọn đúng voucher này rồi bấm <b>“Chốt Deal”</b>.</li>
-        <li>Mã được lưu ở mục <b>Quà Tặng</b> — chụp màn hình để dự phòng.</li>
-        <li>Ra quán, đưa hình ảnh voucher cho nhân viên <b>trước khi thanh toán</b>.</li>
-      </ol>
-      <p class="cond">Hạn dùng: 1–30/12/2026 · Mua trực tiếp tại quầy · Mỗi mã 1 lần / 1 hóa đơn · Không áp dụng ngày Lễ, Tết và các cửa hàng trong danh sách loại trừ.</p>
-      <div class="sheet-actions">
-        <button class="btn btn-red" id="m-copy" type="button">Chép thông tin mã</button>
-        <button class="btn btn-line" id="m-ok" type="button">Đã hiểu</button>
-      </div>
-    </div>
-  </div>
-</div>
-<div class="toast" id="toast" role="status"></div>
 
 <script>
 var VOUCHERS=[
@@ -334,7 +314,7 @@ function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 VOUCHERS.forEach(function(v,i){
   var el=document.createElement('article');
   el.className='ticket';el.dataset.type=v.type;
-  el.innerHTML='<div class="ticket-top"><div class="badge"><b>'+esc(v.badge).replace(/\n/g,'<br>')+'</b><span>'+esc(v.unit)+'</span></div><div><h3>'+esc(v.title)+'</h3><p class="cond">'+esc(v.cond)+'</p></div>'+(v.tag?'<span class="tag '+v.tagCls+'">'+esc(v.tag)+'</span>':'')+'</div><div class="perf"></div><div class="ticket-foot"><div class="expiry">Hạn dùng<b>Đến 30/12/2026</b></div><button class="get" type="button" data-i="'+i+'">Lấy voucher</button></div>';
+  el.innerHTML='<div class="ticket-top"><div class="badge"><b>'+esc(v.badge).replace(/\n/g,'<br>')+'</b><span>'+esc(v.unit)+'</span></div><div><h3>'+esc(v.title)+'</h3><p class="cond">'+esc(v.cond)+'</p></div>'+(v.tag?'<span class="tag '+v.tagCls+'">'+esc(v.tag)+'</span>':'')+'</div><div class="perf"></div><div class="ticket-foot"><div class="expiry">Hạn dùng<b>Đến 30/12/2026</b></div><a class="get" href="https://go.isclix.com/deep_link/v6/6892811535066682936/6709203674879803188?sub4=oneatweb&url_enc=aHR0cHM6Ly96YWxvLm1lL3MvMzI3NDExNjI5MTI3MzEyMDY3L2dhbWVzL2FmZmlsaWF0ZQ%3D%3D" target="_blank" rel="noopener sponsored" aria-label="Lấy voucher: '+esc(v.title)+' (mở Zalo)">Lấy voucher ↗</a></div>';
   grid.appendChild(el);
   var tr=document.createElement('tr');
   tr.innerHTML='<td>'+esc(v.badge.replace(/\n/g,' '))+'</td><td>'+esc(v.cond)+'</td><td>1–30/12/2026</td>';
@@ -347,28 +327,6 @@ document.querySelectorAll('.filters button').forEach(function(b){
     var f=b.dataset.filter;
     document.querySelectorAll('.ticket').forEach(function(t){t.classList.toggle('hidden',f!=='all'&&t.dataset.type!==f)});
   });
-});
-/* Modal */
-var modal=document.getElementById('modal'),cur=null,toast=document.getElementById('toast'),toastT;
-function showToast(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){toast.classList.remove('show')},2600)}
-grid.addEventListener('click',function(e){
-  var btn=e.target.closest('.get');if(!btn)return;
-  cur=VOUCHERS[+btn.dataset.i];
-  document.getElementById('m-title').textContent=cur.title;
-  document.getElementById('m-cond').textContent=cur.cond;
-  modal.classList.add('open');document.getElementById('m-close').focus();
-});
-function closeModal(){modal.classList.remove('open')}
-document.getElementById('m-close').addEventListener('click',closeModal);
-document.getElementById('m-ok').addEventListener('click',closeModal);
-modal.addEventListener('click',function(e){if(e.target===modal)closeModal()});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
-document.getElementById('m-copy').addEventListener('click',function(){
-  if(!cur)return;
-  var text='Hội Săn Voucher Đồ Uống (trang cộng đồng): ưu đãi Highlands — '+cur.title+'\n'+cur.cond+'\nHạn dùng: 1–30/12/2026, mua trực tiếp tại quầy. Nhận mã qua Zalo (Highlands Rewards → Quà Tặng), đưa nhân viên trước khi thanh toán.';
-  function done(){showToast('Đã chép thông tin mã — dán gửi bạn bè là xong')}
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){showToast('Không chép được, bạn chụp màn hình nhé')})}
-  else{var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){showToast('Không chép được, bạn chụp màn hình nhé')}ta.remove()}
 });
 /* Calculator */
 var amt=document.getElementById('amt'),range=document.getElementById('range'),inWindow=true;
