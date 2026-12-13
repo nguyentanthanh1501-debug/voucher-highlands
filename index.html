@@ -154,9 +154,18 @@ footer .wrap{display:grid;gap:8px}
 .btn-line{background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
 .toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:#241a17;color:#fff;padding:13px 20px;border-radius:999px;font-weight:700;font-size:14px;z-index:90;transition:transform .25s;max-width:92vw;text-align:center}
 .toast.show{transform:translate(-50%,0)}
+.shopee-float{position:fixed;right:16px;bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:70;width:84px;height:84px}
+.shopee-float a{display:flex;flex-direction:column;align-items:center;justify-content:center;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ff8a5c,#ee4d2d 58%,#d73211);color:#fff;text-decoration:none;box-shadow:0 12px 28px rgba(215,50,17,.45),inset 0 0 0 3px rgba(255,255,255,.85),inset 0 0 0 6px rgba(238,77,45,.9);border:2px dashed rgba(255,255,255,.9);outline-offset:3px;transition:transform .2s ease}
+.shopee-float a:hover{transform:scale(1.05) rotate(-2deg)}
+.shopee-float .s{font-size:30px;font-weight:900;line-height:.9;font-style:italic;text-shadow:0 2px 6px rgba(120,20,0,.35)}
+.shopee-float .sale{font-size:15px;font-weight:900;letter-spacing:.14em;line-height:1.15;text-shadow:0 1px 4px rgba(120,20,0,.35)}
+.shopee-float .sub{font-size:8.5px;font-weight:700;letter-spacing:.04em;opacity:.95}
+.shopee-close{position:absolute;top:-8px;right:-8px;width:28px;height:28px;min-height:28px;border-radius:50%;border:2px solid #fff;background:#c1272d;color:#fff;font-size:14px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.3);z-index:1;padding:0}
+.shopee-float.hidden{display:none}
+@media(max-width:480px){.shopee-float{right:12px;width:74px;height:74px}.shopee-float a{width:74px;height:74px}.shopee-float .s{font-size:26px}.shopee-float .sale{font-size:13px}}
 ::selection{background:#f6c453;color:#33270a}
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast,.ticket{transition:none}.ticket:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast,.ticket,.shopee-float a{transition:none}.ticket:hover,.shopee-float a:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -297,7 +306,15 @@ footer .wrap{display:grid;gap:8px}
 </footer>
 
 
+<div class="shopee-float" id="shopee-float">
+  <button type="button" class="shopee-close" id="shopee-close" aria-label="Đóng nút Shopee Sale">×</button>
+  <a href="https://shopee.vn/B%C3%ACnh-Gi%E1%BB%AF-Nhi%E1%BB%87t-Highlands-Candy-420ml-V%C3%A0ng-i.1067905413.51615852836?extraParams=%7B%22display_model_id%22%3A386354083567%2C%22model_selection_logic%22%3A3%7D&amp;gads_t_sig=gqRjZGVrxHCFomtpsTE0MjUxOnRzc19zZGtfa2V5omt20QACpGFsZ2_SAAAAZKNkZWvAomN0xEAAAAAM31JqtUoXAQ6t661YDwbEuEXxXXs0wOWI8zgVC6SnOgWZ6_nwozyqAcOpVBQS7VhSs0jUQRTWFahOt3GxqmNpcGhlcnRleHTEtgAAAAzK4-CraH-uwTE_lW-B7WCGz_NY6h-Z3JfQ6DSHHINcD6uV8JXMWJqvav3AkOaBb4Cd_1wcKeMyHNANYdCRZF5nI1iFj4oKkP2DxplQbJiXi2nc9fBr4P1vJHymJlNZAPiiTzjNtAk2odm44UTI3pREkf4Cg6BaDRHJmnYB57ZH7EDqGwpCuOMYtQHn5UJlEGRt432zpAL8Ls0qYNnzDNCt_gVTNPo8CRwwAkE6yWiTwPs8&amp;image_ids=vn-11134207-81ztc-ms9eq68wf9xj64&amp;mmp_pid=an_17332580339&amp;uls_trackid=57bum0kb03s0&amp;utm_campaign=id_2AY32XKf0vJ&amp;utm_content=----&amp;utm_medium=affiliates&amp;utm_source=an_17332580339&amp;utm_term=fzpd7phecbzg" target="_blank" rel="noopener sponsored" aria-label="Shopee Sale: Bình Giữ Nhiệt Highlands Candy 420ml Vàng (mở Shopee)">
+    <span class="s">S</span><span class="sale">SALE</span><span class="sub">Shopee</span>
+  </a>
+</div>
+
 <script>
+document.getElementById('shopee-close').addEventListener('click',function(){document.getElementById('shopee-float').classList.add('hidden')});
 var VOUCHERS=[
  {id:'b1g1',type:'tang',badge:'MUA 1\nTẶNG 1',unit:'ly L → ly S',title:'Mua 1 Trà/MatchaĐi tặng 1 PhinĐi',cond:'Mua 1 Trà hoặc MatchaĐi cỡ L, tặng 1 PhinĐi Choco hoặc PhinĐi Kem Sữa cỡ S.',tag:'HOT',tagCls:''},
  {id:'b2g1',type:'tang',badge:'MUA 2\nTẶNG 1',unit:'2 ly L → ly S',title:'Mua 2 tặng 1 cho nhóm 3 người',cond:'Mua 2 ly cỡ L Trà, Freeze hoặc MatchaĐi (khác dòng cũng được), tặng 1 ly cỡ S: PhinĐi Choco, PhinĐi Kem Sữa, Phin Đen Đá hoặc Bạc Xỉu.',tag:'ĐI NHÓM',tagCls:''},
